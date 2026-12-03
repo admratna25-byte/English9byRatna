@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACTIVE & PASSIVE VOICE – Simple Present Tense | Grade 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Library ringan SheetJS untuk ekspor Excel (.xlsx) asli -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas untuk efek Confetti -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- TOP HEADER & GLOBAL CONTROLS -->
+  <header class="app-header">
+    <div class="header-brand" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Kembali ke Beranda">
+      <span class="brand-badge">GRADE IX</span>
+      <div class="brand-text">
+        <strong>ACTIVE &amp; PASSIVE VOICE</strong>
+        <small>SMP IT FAJAR ILAHI</small>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <!-- Kontrol Audio Global -->
+      <div class="voice-control-group" aria-label="Pengaturan Suara Bahasa Inggris">
+        <select id="voice-accent" aria-label="Pilih Aksen Bahasa Inggris" title="Pilih Aksen Suara">
+          <option value="en-US">🇺🇸 English – US</option>
+          <option value="en-GB">🇬🇧 English – UK</option>
+        </select>
+        <div class="audio-mini-bar">
+          <button type="button" class="icon-btn" onclick="resumeSpeech()" title="Play / Lanjutkan Suara" aria-label="Play Suara">▶</button>
+          <button type="button" class="icon-btn" onclick="pauseSpeech()" title="Pause Suara" aria-label="Pause Suara">⏸</button>
+          <button type="button" class="icon-btn" onclick="replaySpeech()" title="Replay Suara Terakhir" aria-label="Replay Suara">🔄</button>
+        </div>
+        <label class="volume-control" title="Volume Suara">
+          <span>🔊</span>
+          <input type="range" id="voice-volume" min="0" max="1" step="0.1" value="1" aria-label="Volume Suara" />
+        </label>
+      </div>
+
+      <button type="button" id="sfx-toggle-btn" class="btn-pill btn-sfx on" onclick="toggleSfx()" aria-pressed="true">
+        🔊 SOUND ON
+      </button>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION MENU -->
+  <nav id="main-nav" class="main-nav" aria-label="Menu Utama Pembelajaran">
+    <button type="button" class="nav-item active" data-target="home">🏠 HOME</button>
+    <button type="button" class="nav-item" data-target="objectives">🎯 OBJECTIVES</button>
+    <button type="button" class="nav-item" data-target="learn">📚 LEARN</button>
+    <button type="button" class="nav-item" data-target="picture-audio">🖼️ PICTURE &amp; AUDIO</button>
+    <button type="button" class="nav-item" data-target="practice">✏️ PRACTICE</button>
+    <button type="button" class="nav-item" data-target="game">🎮 GAME</button>
+    <button type="button" class="nav-item" data-target="quiz">📝 QUIZ</button>
+    <button type="button" class="nav-item" data-target="reflection">💭 REFLECTION</button>
+    <button type="button" class="nav-item" data-target="result">🏆 RESULT</button>
+    <button type="button" class="nav-item" data-target="dashboard">📊 TEACHER DASHBOARD</button>
+    <button type="button" class="nav-item nav-docs" onclick="openGoogleDocs()">📖 GOOGLE DOCS</button>
+  </nav>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="app-container">
+
+    <!-- ==================== 1. HOME / HALAMAN PEMBUKA ==================== -->
+    <section id="page-home" class="page-section active" aria-labelledby="home-title">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="pill-tag">Kurikulum Merdeka • English Interactive Learning – Grade 9</div>
+          <h1 id="home-title">ACTIVE &amp; PASSIVE VOICE</h1>
+          <h2 class="hero-subtitle">Simple Present Tense</h2>
+
+          <div class="teacher-identity-card">
+            <div class="id-row"><span>👩‍🏫 Guru Pengampu:</span> <strong>Ratna Susanty, S.Pd., Gr., M.Pd.</strong></div>
+            <div class="id-row"><span>🏫 Sekolah:</span> <strong>SMP IT FAJAR ILAHI</strong></div>
+            <div class="id-row"><span>📅 Tahun Ajaran:</span> <strong>Academic Year 2026–2027</strong></div>
+          </div>
+
+          <p class="hero-desc">
+            Pelajari perbedaan kalimat aktif dan pasif dalam <em>Simple Present Tense</em> melalui ilustrasi interaktif, pelafalan audio penutur asli, tantangan susun kalimat, permainan 5 level, dan kuis evaluasi otomatis!
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-secondary btn-lg" onclick="speakText('Welcome to Active and Passive Voice, Simple Present Tense. English Interactive Learning for Grade 9, SMP IT Fajar Ilahi, with Miss Ratna Susanty.')">
+              🎧 LISTEN
+            </button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="navigateTo('objectives')">
+              ▶ START LEARNING
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-illustration" id="hero-svg-container" role="img" aria-label="Ilustrasi siswa SMP belajar bersama di kelas dengan buku dan papan tulis">
+          <!-- Diisi otomatis oleh SVG ilustrasi kegiatan siswa di script.js -->
+        </div>
+      </div>
+
+      <!-- Quick Access Cards -->
+      <div class="quick-grid">
+        <div class="quick-card" onclick="navigateTo('learn')">
+          <span class="q-icon">📚</span>
+          <h3>Materi &amp; Rumus</h3>
+          <p>Pahami pola V1, V1+s/es, Am/Is/Are, dan tabel perubahan V1 → V3.</p>
+        </div>
+        <div class="quick-card" onclick="navigateTo('picture-audio')">
+          <span class="q-icon">🖼️</span>
+          <h3>8 Galeri Visual &amp; Audio</h3>
+          <p>Bandingkan kalimat Active &amp; Passive dari aktivitas sehari-hari.</p>
+        </div>
+        <div class="quick-card" onclick="navigateTo('game')">
+          <span class="q-icon">🎮</span>
+          <h3>Voice Master Game</h3>
+          <p>Taklukkan 5 level tantangan interaktif dan kumpulkan bintang!</p>
+        </div>
+        <div class="quick-card" onclick="navigateTo('quiz')">
+          <span class="q-icon">📝</span>
+          <h3>Final Quiz (20 Soal)</h3>
+          <p>Uji pemahamanmu, dapatkan sertifikat, dan kirim nilai ke guru.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. OBJECTIVES ==================== -->
+    <section id="page-objectives" class="page-section" aria-labelledby="obj-title">
+      <div class="section-header">
+        <h2 id="obj-title">🎯 Capaian &amp; Tujuan Pembelajaran</h2>
+        <p>Kurikulum Merdeka – Bahasa Inggris Kelas IX SMP (Tahun Ajaran 2026–2027)</p>
+      </div>
+
+      <div class="cp-banner">
+        <span class="cp-label">CAPAIAN PEMBELAJARAN (CP)</span>
+        <p>"Peserta didik memahami Passive dan Active Voice dalam Simple Present Tense."</p>
+      </div>
+
+      <div class="card">
+        <h3>10 Tujuan Pembelajaran (Learning Objectives)</h3>
+        <p class="muted-text">Setelah menggunakan media pembelajaran interaktif ini, peserta didik mampu:</p>
+        <ol class="objectives-list">
+          <li>Menjelaskan pengertian <strong>Active Voice</strong> dengan tepat.</li>
+          <li>Menjelaskan pengertian <strong>Passive Voice</strong> dengan tepat.</li>
+          <li>Mengidentifikasi perbedaan struktur <strong>Active Voice</strong> dan <strong>Passive Voice</strong>.</li>
+          <li>Memahami formula <strong>Active Voice</strong> dalam <em>Simple Present Tense</em>.</li>
+          <li>Memahami formula <strong>Passive Voice</strong> dalam <em>Simple Present Tense</em>.</li>
+          <li>Menggunakan kata kerja bentuk pertama (<strong>V1</strong>) dan ketiga (<strong>V3</strong>) dengan tepat.</li>
+          <li>Memahami penggunaan <em>to be</em> (<strong>am, is, dan are</strong>) sesuai subjek kalimat.</li>
+          <li>Mengubah kalimat <strong>Active Voice menjadi Passive Voice</strong> secara akurat.</li>
+          <li>Mengubah kalimat <strong>Passive Voice menjadi Active Voice</strong> secara akurat.</li>
+          <li>Membuat kalimat <strong>Active dan Passive Voice</strong> dalam konteks kehidupan sehari-hari.</li>
+        </ol>
+        <div class="section-footer-nav">
+          <button type="button" class="btn btn-primary" onclick="navigateTo('learn')">Lanjut ke Materi (LEARN) ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEARN (MATERI INTERAKTIF) ==================== -->
+    <section id="page-learn" class="page-section" aria-labelledby="learn-title">
+      <div class="section-header">
+        <h2 id="learn-title">📚 Materi Interaktif: Active &amp; Passive Voice</h2>
+        <p>Pelajari konsep dasar, formula, penggunaan Am/Is/Are, Tabel V1→V3, serta simulasi perubahan kalimat.</p>
+      </div>
+
+      <!-- Sub-tab navigasi materi agar rapi di HP & Laptop -->
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab active" onclick="switchLearnTab('concept', this)">1. Konsep &amp; Formula</button>
+        <button type="button" class="sub-tab" onclick="switchLearnTab('tobe-verbs', this)">2. Am/Is/Are &amp; Tabel V1→V3</button>
+        <button type="button" class="sub-tab" onclick="switchLearnTab('transform', this)">3. Simulasi Transformasi</button>
+      </div>
+
+      <!-- TAB 1: KONSEP & FORMULA -->
+      <div id="learn-tab-concept" class="learn-pane active">
+        <div class="two-col-grid">
+          <!-- MATERI 1: ACTIVE VOICE -->
+          <article class="card border-blue">
+            <div class="card-badge badge-blue">MATERI 1 – ACTIVE VOICE</div>
+            <h3>Apa itu Active Voice?</h3>
+            <p><strong>Active Voice</strong> (kalimat aktif) adalah kalimat ketika <strong>Subject melakukan suatu tindakan</strong> secara langsung kepada Object.</p>
+            <div class="mini-illustration" id="learn-svg-active" role="img" aria-label="Ilustrasi guru sedang mengajar Bahasa Inggris di depan kelas"></div>
+            <div class="sentence-box active-box">
+              <p class="en-sentence">"The teacher teaches English."</p>
+              <p class="id-trans">Guru mengajar Bahasa Inggris.</p>
+              <button type="button" class="btn btn-sm btn-blue" onclick="speakText('The teacher teaches English.')">🔊 Listen to Sentence</button>
+            </div>
+            <div class="anatomy-grid">
+              <div class="anatomy-item"><span>Subject (Pelaku)</span><strong>The teacher</strong></div>
+              <div class="anatomy-item"><span>Verb (Kata Kerja)</span><strong>teaches</strong></div>
+              <div class="anatomy-item"><span>Object (Sasaran)</span><strong>English</strong></div>
+            </div>
+          </article>
+
+          <!-- MATERI 2: PASSIVE VOICE -->
+          <article class="card border-purple">
+            <div class="card-badge badge-purple">MATERI 2 – PASSIVE VOICE</div>
+            <h3>Apa itu Passive Voice?</h3>
+            <p><strong>Passive Voice</strong> (kalimat pasif) adalah kalimat ketika <strong>Subject menerima suatu tindakan</strong> (fokus pada objek atau hasil tindakan).</p>
+            <div class="mini-illustration" id="learn-svg-passive" role="img" aria-label="Ilustrasi pelajaran Bahasa Inggris diajarkan oleh guru"></div>
+            <div class="sentence-box passive-box">
+              <p class="en-sentence">"English is taught by the teacher."</p>
+              <p class="id-trans">Bahasa Inggris diajarkan oleh guru.</p>
+              <button type="button" class="btn btn-sm btn-purple" onclick="speakText('English is taught by the teacher.')">🔊 Listen to Sentence</button>
+            </div>
+            <div class="anatomy-grid four-col">
+              <div class="anatomy-item"><span>Subject</span><strong>English</strong></div>
+              <div class="anatomy-item"><span>Be</span><strong>is</strong></div>
+              <div class="anatomy-item"><span>V3</span><strong>taught</strong></div>
+              <div class="anatomy-item"><span>Agent</span><strong>by the teacher</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- FORMULA ACTIVE VOICE -->
+        <div class="card formula-card active-formula">
+          <h3>📐 Formula Active Voice (Simple Present Tense)</h3>
+          <div class="big-formula">SUBJECT + V1 / V1+s/es + OBJECT</div>
+          <div class="formula-explain-grid">
+            <div class="explain-box">
+              <h4>1. Penggunaan V1 (Tanpa -s/-es)</h4>
+              <p>Digunakan untuk subjek jamak &amp; orang pertama/kedua: <strong>I, You, We, They, Plural Noun</strong>.</p>
+              <ul>
+                <li><em>I <strong>clean</strong> the classroom.</em> <button type="button" class="audio-chip" onclick="speakText('I clean the classroom.')">🔊</button></li>
+                <li><em>They <strong>wash</strong> the car.</em> <button type="button" class="audio-chip" onclick="speakText('They wash the car.')">🔊</button></li>
+              </ul>
+            </div>
+            <div class="explain-box">
+              <h4>2. Penggunaan V1 + s</h4>
+              <p>Digunakan untuk subjek tunggal orang ketiga: <strong>He, She, It, Singular Noun</strong>.</p>
+              <ul>
+                <li><em>She <strong>cleans</strong> the classroom.</em> <button type="button" class="audio-chip" onclick="speakText('She cleans the classroom.')">🔊</button></li>
+              </ul>
+            </div>
+            <div class="explain-box">
+              <h4>3. Penggunaan V1 + es</h4>
+              <p>Untuk subjek tunggal (<strong>He, She, It</strong>) pada kata kerja berakhiran <strong>-o, -ch, -sh, -ss, -x, -z</strong>.</p>
+              <ul>
+                <li><em>He <strong>washes</strong> the car.</em> <button type="button" class="audio-chip" onclick="speakText('He washes the car.')">🔊</button></li>
+                <li><em>The teacher <strong>teaches</strong> English.</em> <button type="button" class="audio-chip" onclick="speakText('The teacher teaches English.')">🔊</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULA PASSIVE VOICE -->
+        <div class="card formula-card passive-formula">
+          <h3>📐 Formula Passive Voice (Simple Present Tense)</h3>
+          <div class="big-formula">SUBJECT + AM / IS / ARE + V3 + BY + OBJECT (AGENT)</div>
+          <p class="muted-text">Catatan: Object pada kalimat aktif berpindah menjadi Subject di kalimat pasif, sedangkan pelaku (Agent) diawali kata <strong>by</strong>.</p>
+          <div class="example-list-grid">
+            <div class="ex-pill">
+              <span>The classroom <strong>is cleaned</strong> by me.</span>
+              <button type="button" class="audio-chip" onclick="speakText('The classroom is cleaned by me.')">🔊 Listen</button>
+            </div>
+            <div class="ex-pill">
+              <span>The car <strong>is washed</strong> by him.</span>
+              <button type="button" class="audio-chip" onclick="speakText('The car is washed by him.')">🔊 Listen</button>
+            </div>
+            <div class="ex-pill">
+              <span>English <strong>is taught</strong> by the teacher.</span>
+              <button type="button" class="audio-chip" onclick="speakText('English is taught by the teacher.')">🔊 Listen</button>
+            </div>
+            <div class="ex-pill">
+              <span>Books <strong>are read</strong> by students.</span>
+              <button type="button" class="audio-chip" onclick="speakText('Books are read by students.')">🔊 Listen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AM/IS/ARE & V1 -> V3 TABLE -->
+      <div id="learn-tab-tobe-verbs" class="learn-pane">
+        <div class="card">
+          <h3>🃏 Kartu Interaktif: AM / IS / ARE</h3>
+          <p>Klik salah satu kartu di bawah ini untuk melihat aturan subjek, contoh kalimat, dan mendengarkan audionya!</p>
+          <div class="tobe-cards-grid">
+            <div class="tobe-card card-am" onclick="selectTobeCard('AM', this)" role="button" tabindex="0">
+              <div class="tobe-title">AM</div>
+              <p>Digunakan khusus untuk subjek: <strong>I</strong></p>
+              <span class="tap-hint">👆 Klik untuk detail &amp; audio</span>
+            </div>
+            <div class="tobe-card card-is" onclick="selectTobeCard('IS', this)" role="button" tabindex="0">
+              <div class="tobe-title">IS</div>
+              <p>Digunakan untuk: <strong>He, She, It, Singular Noun</strong></p>
+              <span class="tap-hint">👆 Klik untuk detail &amp; audio</span>
+            </div>
+            <div class="tobe-card card-are" onclick="selectTobeCard('ARE', this)" role="button" tabindex="0">
+              <div class="tobe-title">ARE</div>
+              <p>Digunakan untuk: <strong>You, We, They, Plural Noun</strong></p>
+              <span class="tap-hint">👆 Klik untuk detail &amp; audio</span>
+            </div>
+          </div>
+          <div id="tobe-detail-panel" class="detail-drawer" aria-live="polite">
+            <p>👆 Klik kartu <strong>AM</strong>, <strong>IS</strong>, atau <strong>ARE</strong> di atas untuk melihat penjelasan dan contoh audio.</p>
+          </div>
+        </div>
+
+        <!-- V1 -> V3 INTERACTIVE TABLE -->
+        <div class="card">
+          <h3>📋 V1 → V3 Interactive Verb Table</h3>
+          <p>Klik baris kata kerja mana saja untuk melihat <strong>pronunciation</strong>, <strong>arti</strong>, serta contoh kalimat <strong>Active</strong> dan <strong>Passive Voice</strong>!</p>
+          <div class="two-col-asymmetric">
+            <div class="table-responsive">
+              <table class="verb-table" id="verb-table">
+                <thead>
+                  <tr>
+                    <th>V1 (Base Form)</th>
+                    <th>V3 (Past Participle)</th>
+                    <th>Jenis</th>
+                  </tr>
+                </thead>
+                <tbody id="verb-table-body">
+                  <!-- Diisi otomatis oleh script.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div id="verb-detail-card" class="verb-inspector" aria-live="polite">
+              <div class="inspector-placeholder">
+                <span>👈</span>
+                <p>Klik salah satu kata kerja di tabel samping untuk melihat pelafalan, arti, dan contoh kalimat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ACTIVE <-> PASSIVE TRANSFORMATION -->
+      <div id="learn-tab-transform" class="learn-pane">
+        <!-- O. ACTIVE -> PASSIVE INTERACTIVE -->
+        <div class="card border-blue">
+          <h3>🔄 Active → Passive Interactive Builder</h3>
+          <p>Ubah kalimat aktif berikut menjadi kalimat pasif dengan memilih komponen yang tepat!</p>
+
+          <div class="builder-controls">
+            <label for="a2p-select">Pilih Kalimat Latihan:</label>
+            <select id="a2p-select" onchange="loadA2PExercise()"></select>
+          </div>
+
+          <div class="source-sentence-banner">
+            <span class="badge-tag">ACTIVE VOICE</span>
+            <h4 id="a2p-active-sentence">"The teacher teaches English."</h4>
+            <button type="button" class="btn btn-sm btn-blue" onclick="speakA2PActive()">🔊 Listen Active</button>
+          </div>
+
+          <div class="builder-grid">
+            <div class="field-group">
+              <label for="a2p-obj">1. New Subject (dari Object):</label>
+              <select id="a2p-obj"></select>
+            </div>
+            <div class="field-group">
+              <label for="a2p-be">2. To Be (am / is / are):</label>
+              <select id="a2p-be">
+                <option value="">-- Pilih Be --</option>
+                <option value="am">am</option>
+                <option value="is">is</option>
+                <option value="are">are</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="a2p-v3">3. Verb 3 (Past Participle):</label>
+              <select id="a2p-v3"></select>
+            </div>
+            <div class="field-group">
+              <label for="a2p-agent">4. Agent (by + pelaku):</label>
+              <select id="a2p-agent"></select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="checkA2PBuilder()">✨ Susun &amp; Periksa Passive Voice</button>
+          <div id="a2p-feedback" class="feedback-box" aria-live="polite"></div>
+        </div>
+
+        <!-- P. PASSIVE -> ACTIVE DRAG & DROP -->
+        <div class="card border-purple">
+          <h3>🧩 Passive → Active Transformation (Drag &amp; Drop)</h3>
+          <p>Seret (drag) atau ketuk (tap) potongan kata berikut untuk menyusun kembali kalimat <strong>Active Voice</strong> yang benar!</p>
+
+          <div class="builder-controls">
+            <label for="p2a-select">Pilih Soal Transformasi:</label>
+            <select id="p2a-select" onchange="loadP2AExercise()"></select>
+          </div>
+
+          <div class="source-sentence-banner passive-tint">
+            <span class="badge-tag purple">PASSIVE VOICE</span>
+            <h4 id="p2a-passive-sentence">"English is taught by the teacher."</h4>
+            <button type="button" class="btn btn-sm btn-purple" onclick="speakP2APassive()">🔊 Listen Passive</button>
+          </div>
+
+          <p class="instruction-small">Area Jawaban Active Voice (Seret atau ketuk kata untuk memindahkan):</p>
+          <div id="p2a-dropzone" class="dnd-dropzone" aria-label="Area susunan jawaban Active Voice"></div>
+
+          <p class="instruction-small">Bank Kata (Word Bank):</p>
+          <div id="p2a-wordbank" class="dnd-wordbank" aria-label="Pilihan kata yang tersedia"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkP2ADnd()">✅ Periksa Susunan</button>
+            <button type="button" class="btn btn-outline" onclick="loadP2AExercise()">🔄 Reset Kata</button>
+          </div>
+          <div id="p2a-feedback" class="feedback-box" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PICTURE & AUDIO ==================== -->
+    <section id="page-picture-audio" class="page-section" aria-labelledby="pic-title">
+      <div class="section-header">
+        <h2 id="pic-title">🖼️ Picture &amp; Audio Gallery (Daily Activities)</h2>
+        <p>Amati ilustrasi kegiatan sehari-hari, bandingkan kalimat Active &amp; Passive Voice, dan dengarkan pelafalannya.</p>
+      </div>
+
+      <!-- 8 Kartu Gambar Berwarna -->
+      <div id="picture-gallery-grid" class="gallery-grid">
+        <!-- Diisi otomatis oleh script.js -->
+      </div>
+
+      <!-- Q & R: PICTURE CHALLENGE & LISTENING CHALLENGE -->
+      <div class="two-col-grid mt-2">
+        <!-- Q. PICTURE CHALLENGE -->
+        <div class="card border
